@@ -11,8 +11,9 @@ use serde::{Deserialize, Serialize};
 #[serde(rename_all = "camelCase")]
 pub enum Refresh {
     #[default]
-    Incremental,
-    Full,
+    NoKey,
+    Started,
+    Busy,
 }
 
 #[derive(Clone, Debug, Default)]
@@ -21,6 +22,16 @@ pub struct ItemIds {
 }
 
 impl ItemIds {
+    pub fn built_in() -> Option<Self> {
+        None
+    }
+
+    pub fn fill(&self, _wishes: &mut [storage::Wish]) {}
+
+    pub fn id(&self, _item_type: &str, name: &str) -> Option<u32> {
+        self.by_name.get(name).copied()
+    }
+
     pub fn lookup(&self, name: &str) -> Option<u32> {
         self.by_name.get(name).copied()
     }

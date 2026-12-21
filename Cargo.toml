@@ -35,7 +35,6 @@ storage = { path = "crates/storage" }
 # The tray icon keeps the app running with its window closed.
 tauri = { version = "~2.12", features = ["tray-icon"] }
 tauri-build = "~2.7"
-tauri-plugin-decorum = "~1.1"
 tauri-plugin-dialog = "~2.8"
 tauri-plugin-notification = "~2.8"
 tauri-plugin-opener = "~2.7"

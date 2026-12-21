@@ -252,7 +252,9 @@ async fn read_list(client: &Client, region: Region, lang: Lang) -> Result<Cached
         .await
         .context("content")?;
     let mut cached = parse(&list, &content)?;
-    cached.fetched_at = chrono::Utc::now().timestamp_millis();
+    cached.fetched_at = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_or(0, |d| d.as_millis() as i64);
     Ok(cached)
 }
 

@@ -11,6 +11,7 @@ use tauri::AppHandle;
 
 use super::settings::Method;
 use super::wishes::Refresh;
+use crate::snapshots::SnapshotError;
 use crate::wishes::{ArchiveSelection, DeleteArchiveResult};
 
 pub const STATUS_EVENT: &str = "capture-status";
@@ -30,15 +31,24 @@ pub enum Phase {
 
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase")]
+pub struct Account {
+    pub uid: Option<u32>,
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize)]
+#[serde(rename_all = "camelCase")]
 pub struct Status {
     pub phase: Phase,
     pub message: Option<String>,
+    pub entered: bool,
+    pub account: Option<Account>,
 }
 
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct GameEvent {
-    pub running: bool,
+pub enum GameEvent {
+    Locked { guid: u64, locked: bool },
+    Equipped { guids: Vec<u64> },
 }
 
 #[derive(Clone, Debug, Serialize)]
@@ -76,23 +86,32 @@ impl AutoSync {
 
     pub fn cancel_wish_read(&self) {}
 
-    pub fn refresh_wishes(&self, _uid: u64, _refresh: Refresh) -> Result<(), String> {
-        Err("Genshin packet capture is disabled in ProxyLog; use ZZZ sync commands".to_string())
+    pub async fn delete_account(
+        &self,
+        _uid: Option<u64>,
+        _snapshots: Vec<i64>,
+        _settings: Vec<String>,
+    ) -> Result<bool, SnapshotError> {
+        Ok(false)
     }
 
-    pub fn read_wish_link(&self, _uid: u64, _link: String) -> Result<(), String> {
-        Err("Genshin wish link reading is disabled in ProxyLog; use ZZZ sync commands".to_string())
-    }
-
-    pub fn wish_link(&self, _uid: u64) -> Option<String> {
-        None
-    }
-
-    pub fn delete_wish_archive(
+    pub async fn delete_wish_archive(
         &self,
         _selection: ArchiveSelection,
-    ) -> Result<DeleteArchiveResult, String> {
-        Err("Not supported while packet capture is disabled".to_string())
+    ) -> Result<DeleteArchiveResult, SnapshotError> {
+        Ok(DeleteArchiveResult::Changed)
+    }
+
+    pub async fn refresh_wishes(&self, _uid: u64, _all: bool) -> Refresh {
+        Refresh::NoKey
+    }
+
+    pub async fn read_wish_link(&self, _url: String) -> bool {
+        false
+    }
+
+    pub async fn wish_link(&self, _uid: u64) -> Option<String> {
+        None
     }
 
     pub fn set_method(&self, _method: Method) {}

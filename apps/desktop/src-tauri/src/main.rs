@@ -61,7 +61,6 @@ mod zzz;
 use anyhow::Context;
 use tauri::window::Color;
 use tauri::{Manager, Theme};
-use tauri_plugin_decorum::WebviewWindowExt;
 use tauri_plugin_dialog::DialogExt;
 
 /// `--background` of the dark theme in index.css.
@@ -151,7 +150,6 @@ fn main() {
                 background::show_main(app);
             }
         }))
-        .plugin(tauri_plugin_decorum::init())
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_notification::init())
         .plugin(tauri_plugin_opener::init())
@@ -180,10 +178,7 @@ fn main() {
             let window = app
                 .get_webview_window("main")
                 .context("the main window is missing")?;
-            // Frameless window with title bar buttons drawn in the page (see
-            // AppShell). Hovering maximize opens Snap Layouts by simulating
-            // Win+Z, which the user accepted knowingly.
-            window.create_overlay_titlebar()?;
+            // Native Windows titlebar (tauri-plugin-decorum removed to avoid registry schema write errors).
             // The window starts hidden (tauri.conf.json), so with a dark
             // system theme it never shows WebView2's white default.
             if window.theme()? == Theme::Dark {
