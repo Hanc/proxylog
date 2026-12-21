@@ -508,14 +508,14 @@ html {
 @font-face {
   font-family: "Moongazer Sarasa";
   font-weight: 100 500;
-  font-display: block;
-  src: url("./generated/fonts/SarasaUiSC-Regular.ttf") format("truetype");
+  font-display: swap;
+  src: local("Microsoft YaHei UI"), local("PingFang SC"), local("Segoe UI");
 }
 @font-face {
   font-family: "Moongazer Sarasa";
   font-weight: 600 900;
-  font-display: block;
-  src: url("./generated/fonts/SarasaUiSC-SemiBold.ttf") format("truetype");
+  font-display: swap;
+  src: local("Microsoft YaHei UI Bold"), local("PingFang SC Semibold"), local("Segoe UI Semibold");
 }
 @font-face {
   font-family: "Moongazer Digits";
