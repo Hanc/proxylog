@@ -72,12 +72,16 @@
 
 ## 5. 依赖裁剪清单（`Cargo.toml`）
 
-需要剥离的原神经由抓包与协议依赖：
-- `teyvatme-core`
-- `teyvatme-game-data`
-- `teyvatme-protocol`
-- `pktmon`（一期无需抓包驱动与管理员提权）
+需要剥离的原神抓包与协议依赖（已完成全仓静态引用审计）：
+- `teyvatme-core` / `teyvatme-game-data` / `teyvatme-protocol`：**23 个文件**（集中于 `apps/desktop/src-tauri/src/capture/` 22 个文件 + `logging.rs` 日志过滤行）
+- `pktmon`：**13 个文件**（`capture/` 11 个 + `elevation.rs` + `win/capture.rs`）
 - `socket2`（raw socket 抓包）
+- 外部调用 `crate::capture` 的 7 个文件：`background.rs`、`elevation.rs`、`ingame.rs`、`launcher.rs`、`snapshots.rs`、`update.rs`、`wishes.rs`
+- 外部调用 `crate::hutao` 的 1 个文件：`protocol.rs`
+
+工具链检查结果（2026-12-21）：
+- 当前本机 `stable-x86_64-pc-windows-msvc` 为 `1.94.1`
+- `rustup check` 可直接升级至 **`1.100.1`**（满足上游 `rust-version = "1.100"`）
 
 保留的通用桌面端核心依赖：
 - `tauri` (~2.12, `tray-icon`) 与 `tauri-plugin-*`（`dialog` / `notification` / `opener` / `single-instance` / `updater` / `decorum`）
