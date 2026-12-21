@@ -1,0 +1,29 @@
+name: ProxyLog CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  rust-windows:
+    runs-on: windows-latest
+    env:
+      RUSTUP_TOOLCHAIN: stable
+      RUSTUP_AUTO_INSTALL: "0"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Test account & storage crates
+        run: cargo test -p account -p storage --lib
+
+      - name: Test desktop ZZZ module
+        run: cargo test -p moongazer --bin moongazer zzz::
+
+      - name: Check desktop binary
+        run: cargo check -p moongazer
