@@ -9,6 +9,8 @@ import { StatusDot } from "@/components/StatusDot"
 import { useTip } from "@/components/Tip"
 import { ImportButton } from "@/features/overview/ImportButton"
 import { useSyncSide } from "@/features/sync/SyncCard"
+import { ZzzSyncPanel } from "@/features/sync/ZzzSyncPanel"
+import { ZzzCatalogPanel } from "@/features/zzz/ZzzCatalogPanel"
 import { text } from "@/i18n"
 import { useAccountStore } from "@/stores/accountStore"
 import { useCaptureStore } from "@/stores/captureStore"
@@ -37,9 +39,9 @@ function Welcome() {
   return (
     // Held near the top rather than centred, so the welcome stays put when
     // what is below it comes.
-    <div className="mx-auto flex w-full max-w-[520px] flex-col gap-8 px-6 pt-[14vh] pb-6">
-      <div className="flex flex-col items-center gap-4">
-        <AnimatedLogo className="size-32 flex-none" />
+    <div className="mx-auto flex w-full max-w-5xl flex-col gap-6 px-6 pt-10 pb-10">
+      <div className="mx-auto flex w-full max-w-[520px] flex-col items-center gap-4">
+        <AnimatedLogo className="size-24 flex-none" />
         <h1 className="font-semibold text-2xl leading-[1.3] tracking-[0.04em]">{t.title}</h1>
         <p className="text-center text-[12px] text-muted leading-[2] tracking-[0.12em]">
           {text.about.letter.map(line => (
@@ -49,6 +51,8 @@ function Welcome() {
           ))}
         </p>
       </div>
+      <ZzzSyncPanel />
+      <ZzzCatalogPanel />
       <Next />
     </div>
   )
