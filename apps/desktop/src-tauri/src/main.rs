@@ -15,10 +15,7 @@ mod data_location;
 mod elevation;
 mod friendship;
 mod gear;
-mod hutao;
 mod icons;
-#[cfg(windows)]
-mod ingame;
 #[cfg(windows)]
 mod launcher;
 mod logging;
@@ -156,8 +153,6 @@ fn main() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .manage(protocol::restart_env(tauri::Env::default()))
         .manage(mode)
-        .manage(hutao::ImportState::default())
-        .manage(hutao::cloud::RestoreState::default())
         .manage(update::Pending::default())
         .manage(icons::Icons::new().unwrap_or_else(|err| fatal(&err.to_string())))
         .register_asynchronous_uri_scheme_protocol(icons::SCHEME, icons::protocol)
@@ -171,8 +166,6 @@ fn main() {
                 location.unwrap_or_else(|| data_location::DataLocation::fixed(data.clone())),
             );
             app.manage(snapshots::Storage::open(data));
-            #[cfg(windows)]
-            app.manage(ingame::Running::default());
             #[cfg(windows)]
             app.manage(launcher::Launcher::new(&app.state::<snapshots::Storage>()));
             let window = app
@@ -244,12 +237,6 @@ fn main() {
             elevation::restart_elevated,
             #[cfg(windows)]
             elevation::take_resume_page,
-            #[cfg(windows)]
-            ingame::ingame_lock,
-            #[cfg(windows)]
-            ingame::ingame_equip,
-            #[cfg(windows)]
-            ingame::ingame_cancel,
             background::set_language,
             background::set_close_quits,
             startup::start_with_windows,
@@ -265,16 +252,6 @@ fn main() {
             data_location::data_dir,
             data_location::plan_data_dir,
             data_location::move_data_dir,
-            hutao::scan_hutao,
-            hutao::pick_hutao_folder,
-            hutao::preview_hutao,
-            hutao::cancel_hutao_preview,
-            hutao::import_hutao,
-            hutao::cloud::begin_hutao_restore,
-            hutao::cloud::login_hutao_restore,
-            hutao::cloud::restore_hutao_wishes,
-            hutao::cloud::cancel_hutao_restore,
-            hutao::challenge_history,
             snapshots::open_data_dir,
             snapshots::open_log_dir,
             snapshots::open_homepage,

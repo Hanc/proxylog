@@ -195,10 +195,11 @@ pub(crate) fn restart_env(mut env: tauri::Env) -> tauri::Env {
 /// Both the Windows command line and single-instance forwarding include argv[0].
 /// The fixed flag precedes the URL even if an external caller supplies quotes.
 pub(crate) fn dispatch<S: AsRef<OsStr>>(
-    app: &tauri::AppHandle,
+    _app: &tauri::AppHandle,
     args: impl IntoIterator<Item = S>,
 ) -> bool {
-    dispatch_to(args, |url| crate::hutao::cloud::handle_callback(app, url))
+    // Legacy Snap Hutao OAuth callback disabled in ProxyLog.
+    dispatch_to(args, |_url| {})
 }
 
 fn dispatch_to<S: AsRef<OsStr>>(
