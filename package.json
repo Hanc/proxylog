@@ -7,7 +7,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "prepare": "lefthook install"
+    "prepare": "lefthook install",
+    "gen:zzz": "node tools/datagen/src/zzz/fetchEnka.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.7",

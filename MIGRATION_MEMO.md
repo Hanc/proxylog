@@ -134,3 +134,5 @@ Moongazer 原 `tools/datagen` 依赖原神 `ExcelBinOutput` 与 `TextMap`，生�
 | `2026-12-21` | 挂载同步面板与调频词条迁移 | 将 `ZzzSyncPanel` 挂载到 `features/sync/SyncPanel.tsx`；同步更新 `i18n/zh/wishes.ts` 与 `i18n/en/wishes.ts` 核心调频术语（祈愿→调频、独家/音擎/邦布/常驻频段、UIGF 文件前缀 `UIGF_NAP_`） |
 | `2026-12-21` | 前端依赖安装与类型检查验证 | `pnpm install --frozen-lockfile --ignore-scripts` 成功；`pnpm -C apps/desktop typecheck` 中所有新增/修改文件（`appearanceStore` / `SettingsPage` / `ShareDialog` / `SyncPanel` / `ZzzSyncPanel` / `lib/zzz` / `i18n`）**0 报错**，仅缺失上游 `.gitignore` 的 `@/generated/*.json` 静态游戏数据表 |
 | `2026-12-21` | 定义绝区零静态数据 Schema | 新增 `tools/datagen/src/zzz/schema.ts` 并在备忘录补全 `apps/desktop/src/generated/` 8+1 份文件的逐项替换映射 |
+| `2026-12-21` | 首次推送至 GitHub | 因上游 `--depth 1` 浅克隆限制，保留本地 `migration-history` 分支并创建干净根提交 `09107db`，已成功推送至 `https://github.com/Hanc/proxylog.git` (`main`) |
+| `2026-12-21` | 接入 EnkaNetwork ZZZ 真实静态数据源 | 新增 `tools/datagen/src/zzz/fetchEnka.mjs`、`package.json` `pnpm gen:zzz` 脚本与 `apps/desktop/src/lib/zzzData.ts` 加载器；已实拉并生成 `apps/desktop/src/generated/zzz/bundle.json`（**65 名代理人 / 106 个音擎 / 32 套驱动盘**，含 `zh-cn` 与 `en` 名称及图标路径） |
